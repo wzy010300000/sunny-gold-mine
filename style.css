@@ -1,0 +1,254 @@
+/* ============================================================
+   阳光金矿 · 设计令牌 (Design Tokens)
+   像素街机风格：硬边、实心阴影、有限调色板、等宽字体
+   ============================================================ */
+:root {
+  /* 色彩 */
+  --c-ink: #0d1b2a;
+  --c-cabinet: #24365c;
+  --c-cabinet-edge: #3d5585;
+  --c-well: #101c33;
+  --c-well-edge: #47618f;
+  --c-panel: #f4e7c3;
+  --c-panel-edge: #d8c497;
+  --c-gold: #f5c518;
+  --c-accent: #ffd166;
+  --c-accent-deep: #a86a00;
+  --c-text: #f8f0d8;
+  --c-text-muted: #a8bcd8;
+  --c-danger: #ff6b5e;
+  --c-success: #7fd45e;
+
+  /* 字体 */
+  --font-pixel: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+
+  /* 间距（4px 基准） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* 阴影 */
+  --shadow-hard: 0 0 0 4px var(--c-cabinet-edge), 10px 10px 0 var(--shadow-deep);
+  --shadow-deep: #0a1526;
+
+  /* 过渡 */
+  --t-fast: 120ms ease;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--font-pixel);
+  color: var(--c-text);
+  background-color: #16233f;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.arcade { width: min(960px, 100%); }
+
+/* ---- 品牌区 ---- */
+.brand { text-align: center; margin-bottom: var(--space-4); }
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 34px);
+  letter-spacing: 6px;
+  color: var(--c-gold);
+  text-shadow: 3px 3px 0 #8a5a00, 0 0 14px rgba(245, 197, 24, .35);
+}
+
+.brand p {
+  margin: var(--space-2) 0 0;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--c-text-muted);
+}
+
+/* ---- 机柜 ---- */
+.cabinet {
+  background: var(--c-cabinet);
+  border: 4px solid var(--c-ink);
+  box-shadow: var(--shadow-hard);
+  padding: var(--space-4);
+}
+
+/* ---- HUD ---- */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: var(--c-well);
+  border: 2px solid var(--c-well-edge);
+  padding: var(--space-2) var(--space-3);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.hud-label { font-size: 12px; letter-spacing: 2px; color: var(--c-text-muted); }
+.hud-value { font-size: 20px; font-weight: 700; color: var(--c-accent); text-shadow: 2px 2px 0 #7a4e00; }
+
+/* 时间紧急态：最后 10 秒高对比警示 */
+.hud-item.is-urgent {
+  border-color: var(--c-danger);
+  background: #3a1418;
+}
+.hud-item.is-urgent .hud-value {
+  color: var(--c-danger);
+  text-shadow: 2px 2px 0 #5c0f12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hud-item.is-urgent .hud-value { animation: blink 1s steps(2, start) infinite; }
+}
+@keyframes blink { 50% { opacity: .45; } }
+
+/* ---- 目标进度条 ---- */
+.progress-block { margin-bottom: var(--space-3); }
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-1);
+}
+
+.progress-label { font-size: 11px; letter-spacing: 2px; color: var(--c-text-muted); }
+.progress-text { font-size: 12px; font-weight: 700; color: var(--c-accent); }
+
+.progress-track {
+  height: 12px;
+  background: var(--c-well);
+  border: 2px solid var(--c-well-edge);
+  padding: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-gold) 0 8px,
+    var(--c-accent) 8px 10px
+  );
+  transition: width var(--t-fast);
+}
+
+/* ---- 屏幕 ---- */
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #5fc8f0;
+  border: 4px solid var(--c-ink);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px #2b4570;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ---- 覆盖层 ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 20, 38, .48);
+}
+
+.overlay.hidden { display: none; }
+
+.panel {
+  background: var(--c-panel);
+  color: #2b2013;
+  border: 4px solid var(--c-ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .45), inset 0 0 0 3px var(--c-panel-edge);
+  padding: 22px 26px;
+  max-width: 82%;
+  text-align: center;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 3vw, 28px);
+  color: var(--c-accent-deep);
+  text-shadow: 2px 2px 0 var(--c-panel-edge);
+}
+
+.panel p { margin: 0 0 16px; font-size: 13px; line-height: 1.7; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #fff8e1;
+  background: #e07a1f;
+  border: 3px solid var(--c-ink);
+  box-shadow: 4px 4px 0 #7a3d08;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+button:hover { background: #f0972e; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #7a3d08; }
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #7a3d08; }
+
+/* 键盘焦点可见 — WCAG 2.4.7 */
+button:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+.keyhint { margin-top: 14px !important; font-size: 11px; color: #7a6a4f; }
+
+/* ---- 图例 ---- */
+.legend {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+  font-size: 12px;
+  color: #d7e2f2;
+  justify-content: center;
+}
+
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; display: inline-block; border: 2px solid var(--c-ink); }
+.swatch.gold { background: #f5c518; }
+.swatch.goldbig { background: #ffe066; }
+.swatch.diamond { background: #4fd8ef; }
+.swatch.stone { background: #9aa0a6; }
+
+/* ---- 窄屏适配 ---- */
+@media (max-width: 560px) {
+  .brand h1 { letter-spacing: 3px; }
+  .cabinet { padding: var(--space-2); }
+  .panel { padding: var(--space-4); }
+  .legend { gap: var(--space-2); font-size: 11px; }
+}

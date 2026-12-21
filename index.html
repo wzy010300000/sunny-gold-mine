@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阳光金矿 · 像素黄金矿工</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="arcade">
+    <header class="brand">
+      <h1>阳 光 金 矿</h1>
+      <p>PIXEL GOLD MINER · 抓金子，捡钻石，别让石头拖慢你</p>
+    </header>
+
+    <section class="cabinet">
+      <div class="hud">
+        <div class="hud-item"><span class="hud-label">分数</span><span id="score" class="hud-value">0</span></div>
+        <div class="hud-item"><span class="hud-label">关卡</span><span id="level" class="hud-value">1</span></div>
+        <div id="time-item" class="hud-item"><span class="hud-label">时间</span><span id="time" class="hud-value">60</span></div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-head">
+          <span class="progress-label">目标进度</span>
+          <span id="progress-text" class="progress-text">0 / 650</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="目标进度" aria-valuemin="0" aria-valuemax="650" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="screen">
+        <canvas id="game" width="320" height="240" aria-label="黄金矿工游戏画面"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="panel">
+            <h2 id="overlay-title">阳光金矿</h2>
+            <p id="overlay-msg">移动鼠标瞄准，爪子会跟着你走；点击放下钩爪。金块和钻石换分，石头又重又不值钱！</p>
+            <button id="overlay-btn" type="button">开始挖矿</button>
+            <p class="keyhint">鼠标移动 = 瞄准 · 点击 / 空格 = 放钩 · ← → = 键盘微调</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><i class="swatch gold"></i>小金块 100</span>
+        <span><i class="swatch goldbig"></i>大金块 250</span>
+        <span><i class="swatch diamond"></i>钻石 500</span>
+        <span><i class="swatch stone"></i>石头 20 / 50</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

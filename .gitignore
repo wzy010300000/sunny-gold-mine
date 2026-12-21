@@ -1,0 +1,11 @@
+# WorkBuddy 项目数据（日志、本地指令）
+.workbuddy/
+
+# 系统生成文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+*.tmp
