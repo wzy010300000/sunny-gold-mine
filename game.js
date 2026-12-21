@@ -52,6 +52,7 @@
   let minerals = [];
   let clouds = [];
   let dirtDots = [];
+  let stars = [];
   let lastTs = 0;
   let lastTickSecond = -1;
   let flash = 0;
@@ -168,7 +169,17 @@
       { x: 138, y: 28, scale: 0.75, speed: 2 },
       { x: 205, y: 8,  scale: 1.15, speed: 4 }
     ];
-    const dirtColors = ['#7a4a1f', '#a06c34', '#6d4118'];
+    // 夜空星点（固定分布，避免闪烁）
+    stars = [];
+    for (let i = 0; i < 40; i++) {
+      stars.push({
+        x: randInt(2, W - 2),
+        y: randInt(2, GROUND_Y - 8),
+        c: i % 5 === 0 ? '#cfe3ff' : '#7d97c4'
+      });
+    }
+
+    const dirtColors = ['#3b2a1c', '#4a3524', '#2c2016'];
     dirtDots = [];
     for (let i = 0; i < 90; i++) {
       dirtDots.push({
@@ -361,43 +372,51 @@
 
   // ---- 绘制 ----
   function drawSky() {
-    const bands = ['#43a9e0', '#4fb5e8', '#5cc0ef', '#6bcaf4', '#7fd4f7'];
+    // 夜空色带：由深靛蓝渐变到地平线附近的暗紫
+    const bands = ['#0a0f20', '#111934', '#182347', '#202e55', '#2a3a63'];
     const bandH = Math.ceil(GROUND_Y / bands.length);
     bands.forEach((c, i) => px(0, i * bandH, W, bandH, c));
 
-    // 太阳
-    px(288, 14, 14, 10, '#ffe066');
-    px(291, 10, 8, 18, '#ffe066');
-    px(291, 14, 8, 8, '#fff6c0');
+    // 星点
+    stars.forEach(s => px(s.x, s.y, 1, 1, s.c));
 
+    // 月亮（像素月牙）：外圈暖白 + 内侧挖出夜空色形成弯月
+    px(286, 12, 16, 16, '#f5efd0');
+    px(283, 15, 22, 10, '#f5efd0');
+    px(288, 9, 12, 22, '#f5efd0');
+    px(290, 13, 12, 12, '#111934');
+    px(288, 16, 12, 8, '#111934');
+    px(289, 12, 8, 3, '#fffbe8');
+
+    // 暗色云朵（夜云带冷灰蓝高光）
     clouds.forEach(c => {
       const x = c.x, y = c.y, s = c.scale;
-      px(x + 6 * s, y + 2 * s, 18 * s, 6 * s, '#ffffff');
-      px(x + 2 * s, y + 6 * s, 30 * s, 6 * s, '#ffffff');
-      px(x + 10 * s, y, 12 * s, 4 * s, '#ffffff');
-      px(x + 2 * s, y + 11 * s, 30 * s, 2 * s, '#dbeaf5');
-      px(x + 6 * s, y + 8 * s, 18 * s, 3 * s, '#dbeaf5');
+      px(x + 6 * s, y + 2 * s, 18 * s, 6 * s, '#2b3a5e');
+      px(x + 2 * s, y + 6 * s, 30 * s, 6 * s, '#2b3a5e');
+      px(x + 10 * s, y, 12 * s, 4 * s, '#2b3a5e');
+      px(x + 2 * s, y + 11 * s, 30 * s, 2 * s, '#1c2846');
+      px(x + 6 * s, y + 8 * s, 18 * s, 3 * s, '#3b4c74');
     });
 
-    // 远山
+    // 远山剪影
     const peaks = [[8, 24, 30], [66, 18, 44], [126, 28, 26], [196, 22, 40], [262, 26, 34]];
     peaks.forEach(([x, h, w]) => {
       for (let i = 0; i < h; i += 2) {
         const inset = Math.floor((i / h) * (w / 2));
-        px(x + inset, GROUND_Y - 2 - h + i, w - inset * 2, 2, i < h * 0.5 ? '#7fbfa0' : '#6ba98c');
+        px(x + inset, GROUND_Y - 2 - h + i, w - inset * 2, 2, i < h * 0.5 ? '#243354' : '#1a2642');
       }
     });
   }
 
   function drawGround() {
-    px(0, GROUND_Y, W, 5, '#6ab04c');
-    px(0, GROUND_Y + 5, W, 3, '#4e8f3a');
-    px(0, GROUND_Y + 8, W, H - GROUND_Y - 8, '#8b5a2b');
-    px(0, GROUND_Y + 8, W, 18, '#96632f');
-    px(0, GROUND_Y + 60, W, 20, '#80501f');
-    px(0, GROUND_Y + 120, W, H - GROUND_Y - 128, '#75481c');
+    px(0, GROUND_Y, W, 5, '#2f5a3e');
+    px(0, GROUND_Y + 5, W, 3, '#23412c');
+    px(0, GROUND_Y + 8, W, H - GROUND_Y - 8, '#3b2a1c');
+    px(0, GROUND_Y + 8, W, 18, '#463221');
+    px(0, GROUND_Y + 60, W, 20, '#332417');
+    px(0, GROUND_Y + 120, W, H - GROUND_Y - 128, '#2b1e13');
     dirtDots.forEach(d => px(d.x, d.y, d.w, d.h, d.c));
-    for (let x = 0; x < W; x += 8) px(x, GROUND_Y - 2, 2, 2, '#8fd45e');
+    for (let x = 0; x < W; x += 8) px(x, GROUND_Y - 2, 2, 2, '#4a7c55');
   }
 
   function drawMineral(m) {
